@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlayaActividades</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sand: #f5ede0;
+      --ocean: #0a6e8a;
+      --ocean-light: #1a9bb8;
+      --coral: #e85d3a;
+      --gold: #f0b429;
+      --dark: #0d1b2a;
+      --text: #2c3e50;
+      --white: #ffffff;
+      --glass: rgba(255,255,255,0.12);
+      --shadow: 0 20px 60px rgba(10,110,138,0.18);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--sand);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13,27,42,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .header__container {
+      max-width: 1280px; margin: 0 auto;
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .header__logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; color: var(--gold); font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .header__nav { display: flex; align-items: center; gap: 1.5rem; }
+    .header__navlink {
+      color: rgba(255,255,255,0.7); text-decoration: none;
+      font-size: 0.88rem; font-weight: 400;
+      transition: color .2s;
+    }
+    .header__navlink:hover { color: var(--gold); }
+    .btn--rounded {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--coral); color: white; border: none;
+      font-size: 1.2rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .2s, background .2s;
+    }
+    .btn--rounded:hover { transform: rotate(90deg); background: var(--ocean); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; height: 480px;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero__background {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1400&h=600&fit=crop');
+      background-size: cover; background-position: center;
+      transform: scale(1.05);
+      transition: transform 8s ease;
+    }
+    .hero:hover .hero__background { transform: scale(1); }
+    .hero__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(13,27,42,0.82) 0%, rgba(10,110,138,0.55) 100%);
+    }
+    .hero__content {
+      position: relative; z-index: 2;
+      max-width: 1280px; margin: 0 auto; padding: 0 2rem;
+      width: 100%;
+    }
+    .hero__title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: white; font-weight: 900;
+      line-height: 1.1; max-width: 600px;
+      margin-bottom: 1rem;
+    }
+    .hero__subtitle {
+      color: rgba(255,255,255,0.75); font-size: 1.1rem;
+      margin-bottom: 2rem; max-width: 480px;
+    }
+
+    /* ── BUTTONS ── */
+    .btn { cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; font-weight: 500; }
+    .btn--primary {
+      background: var(--coral); color: white;
+      padding: .75rem 1.75rem; border-radius: 50px;
+      font-size: .9rem; letter-spacing: .3px;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(232,93,58,.4);
+    }
+    .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,93,58,.5); }
+    .btn--primary--large { padding: 1rem 2.5rem; font-size: 1rem; }
+    .btn--outline {
+      background: transparent; color: var(--ocean);
+      padding: .65rem 1.5rem; border-radius: 50px; border: 2px solid var(--ocean);
+      font-size: .88rem; transition: all .2s;
+    }
+    .btn--outline:hover { background: var(--ocean); color: white; }
+
+    /* ── SEARCH ── */
+    .search-section {
+      background: var(--dark);
+      padding: 2rem 0;
+    }
+    .search-section__container {
+      max-width: 1280px; margin: 0 auto; padding: 0 2rem;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .search-form {
+      display: flex; gap: .75rem; flex-wrap: wrap;
+    }
+    .search-form__input, .search-form__select {
+      padding: .75rem 1.25rem; border-radius: 50px;
+      border: 1.5px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.07); color: white;
+      font-family: 'DM Sans', sans-serif; font-size: .9rem;
+      outline: none; transition: border-color .2s;
+      flex: 1; min-width: 160px;
+    }
+    .search-form__input::placeholder { color: rgba(255,255,255,0.4); }
+    .search-form__input:focus, .search-form__select:focus {
+      border-color: var(--ocean-light);
+    }
+    .search-form__select option { background: var(--dark); }
+    .search-bar { display: flex; align-items: center; gap: 1rem; }
+    .search-bar__input {
+      flex: 1; padding: .75rem 1.25rem; border-radius: 50px;
+      border: 1.5px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.07); color: white;
+      font-family: 'DM Sans', sans-serif; font-size: .9rem; outline: none;
+      transition: border-color .2s;
+    }
+    .search-bar__input:focus { border-color: var(--gold); }
+    .search-bar__input::placeholder { color: rgba(255,255,255,0.4); }
+    .count-badge {
+      background: var(--coral); color: white;
+      padding: .35rem .85rem; border-radius: 50px;
+      font-size: .8rem; font-weight: 600; min-width: 40px; text-align: center;
+    }
+
+    /* ── DEMO PANEL ── */
+    .demo-section {
+      max-width: 1280px; margin: 2.5rem auto 0; padding: 0 2rem;
+    }
+    .demo-panel {
+      background: white; border-radius: 20px;
+      padding: 2.5rem; display: flex; gap: 2rem; align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .demo-panel__content { flex: 1; }
+    .demo-panel__content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; color: var(--dark); margin-bottom: .75rem;
+    }
+    .demo-panel__content p { color: #666; line-height: 1.6; margin-bottom: 1.5rem; }
+    .demo-panel__image {
+      width: 200px; height: 150px;
+      object-fit: cover; border-radius: 14px;
+      flex-shrink: 0;
+    }
+    .nota-demo {
+      margin-top: 1.5rem; padding: 1.5rem;
+      background: rgba(10,110,138,0.06); border-radius: 14px;
+      border: 1px solid rgba(10,110,138,0.15);
+    }
+    .nota-demo__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; margin-bottom: .5rem;
+    }
+    .nota-demo__text { color: #666; font-size: .88rem; }
+
+    /* ══════════════════════════════════════════
+       ★  SECCIÓN DESTACADAS — DISEÑO PREMIUM  ★
+       ══════════════════════════════════════════ */
+    .featured-section {
+      position: relative;
+      background: linear-gradient(160deg, #0d1b2a 0%, #0a3d52 50%, #0d1b2a 100%);
+      padding: 4rem 0 5rem;
+      margin-top: 3rem;
+      overflow: hidden;
+    }
+
+    /* Fondo decorativo animado */
+    .featured-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 50%, rgba(240,180,41,0.10) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 80% 30%, rgba(10,110,138,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Patrón de puntos sutil */
+    .featured-section::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    .featured-section__inner {
+      position: relative; z-index: 1;
+      max-width: 1280px; margin: 0 auto; padding: 0 2rem;
+    }
+
+    /* Encabezado de la sección */
+    .featured-section__header {
+      display: flex; align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem;
+    }
+
+    .featured-section__eyebrow {
+      display: flex; align-items: center; gap: .5rem;
+      margin-bottom: .5rem;
+    }
+    .featured-section__eyebrow-line {
+      width: 32px; height: 2px; background: var(--gold);
+      display: inline-block; border-radius: 2px;
+    }
+    .featured-section__eyebrow-text {
+      color: var(--gold); font-size: .78rem;
+      font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase;
+    }
+
+    .featured-section__title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      color: white; font-weight: 900;
+      line-height: 1.1;
+    }
+    .featured-section__title em {
+      font-style: italic; color: var(--gold);
+    }
+
+    .featured-section__count {
+      color: rgba(255,255,255,0.5); font-size: .85rem;
+    }
+    .featured-section__count strong { color: var(--gold); }
+
+    /* Grid de destacadas */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    /* Tarjeta destacada */
+    .featured-card {
+      position: relative;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+      cursor: default;
+      backdrop-filter: blur(8px);
+    }
+    .featured-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(240,180,41,0.25);
+    }
+
+    /* Brillo superior */
+    .featured-card::before {
+      content: '';
+      position: absolute; top: 0; left: 10%; right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+    }
+
+    /* Ícono de estrella */
+    .featured-card__star {
+      position: absolute; top: 14px; right: 14px; z-index: 3;
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--gold), #e09000);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem;
+      box-shadow: 0 4px 14px rgba(240,180,41,0.55);
+      animation: pulse-star 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse-star {
+      0%, 100% { box-shadow: 0 4px 14px rgba(240,180,41,0.55); }
+      50% { box-shadow: 0 4px 24px rgba(240,180,41,0.85), 0 0 0 6px rgba(240,180,41,0.15); }
+    }
+
+    .featured-card__img-wrap {
+      position: relative; height: 180px; overflow: hidden;
+    }
+    .featured-card__img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .featured-card:hover .featured-card__img { transform: scale(1.07); }
+
+    .featured-card__img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, rgba(13,27,42,0.85) 0%, transparent 60%);
+    }
+
+    .featured-card__badge {
+      position: absolute; bottom: 12px; left: 12px;
+      padding: .3rem .85rem; border-radius: 50px;
+      font-size: .72rem; font-weight: 600; letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+    .featured-card__badge--IMPORTANTE {
+      background: rgba(10,110,138,0.85); color: #7ee8ff;
+      border: 1px solid rgba(126,232,255,0.3);
+    }
+    .featured-card__badge--ANUNCIO {
+      background: rgba(232,93,58,0.85); color: #ffd4c7;
+      border: 1px solid rgba(255,212,199,0.3);
+    }
+    .featured-card__badge--RECOMENDADO {
+      background: rgba(240,180,41,0.85); color: #3d2800;
+      border: 1px solid rgba(240,180,41,0.4);
+    }
+
+    .featured-card__body {
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+    .featured-card__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; color: white; font-weight: 700;
+      margin-bottom: .5rem; line-height: 1.3;
+    }
+    .featured-card__meta {
+      color: rgba(255,255,255,0.45); font-size: .78rem;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .featured-card__meta-dot {
+      width: 3px; height: 3px; border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+    }
+
+    /* Estado vacío */
+    .featured-empty {
+      text-align: center; padding: 3rem;
+      color: rgba(255,255,255,0.35);
+      font-size: .95rem; grid-column: 1/-1;
+    }
+    .featured-empty .featured-empty__icon {
+      font-size: 2.5rem; display: block; margin-bottom: .75rem;
+      opacity: .5;
+    }
+
+    /* Decoración lateral */
+    .featured-deco {
+      position: absolute; right: -60px; top: 50%;
+      transform: translateY(-50%);
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      border: 1px solid rgba(240,180,41,0.08);
+      pointer-events: none;
+    }
+    .featured-deco::before {
+      content: '';
+      position: absolute; inset: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(240,180,41,0.05);
+    }
+
+    /* ── SECCIÓN NORMAL ── */
+    .main-content {
+      max-width: 1280px; margin: 3rem auto; padding: 0 2rem;
+    }
+    .main-content__header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .main-content__header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; color: var(--dark);
+    }
+    .main-content__count { color: #888; font-size: .85rem; }
+    .main-content__count strong { color: var(--ocean); }
+
+    .noticias-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem; list-style: none;
+    }
+
+    /* Tarjeta normal */
+    .card {
+      background: white; border-radius: 16px;
+      overflow: hidden; transition: transform .25s, box-shadow .25s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.13); }
+    .card__img { width: 100%; height: 160px; object-fit: cover; }
+    .card__body { padding: 1.1rem 1.25rem 1.25rem; }
+    .card__tag {
+      display: inline-block; padding: .22rem .7rem;
+      border-radius: 50px; font-size: .7rem;
+      font-weight: 600; letter-spacing: .3px;
+      text-transform: uppercase; margin-bottom: .6rem;
+    }
+    .card__tag--IMPORTANTE { background: #e6f7fb; color: var(--ocean); }
+    .card__tag--ANUNCIO { background: #fef0ec; color: var(--coral); }
+    .card__tag--RECOMENDADO { background: #fff8e6; color: #a07000; }
+    .card__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--dark);
+      margin-bottom: .75rem; line-height: 1.35;
+    }
+    .card__actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .card__btn {
+      flex: 1; padding: .5rem; border-radius: 50px;
+      border: 1.5px solid var(--ocean); color: var(--ocean);
+      background: transparent; font-size: .78rem; font-weight: 500;
+      cursor: pointer; transition: all .2s;
+    }
+    .card__btn:hover { background: var(--ocean); color: white; }
+    .card__btn--star {
+      flex: none; width: 36px; height: 36px; padding: 0;
+      border-radius: 50%; border: 1.5px solid #ddd; color: #aaa;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem;
+    }
+    .card__btn--star.active { border-color: var(--gold); color: var(--gold); }
+    .card__btn--delete {
+      flex: none; width: 36px; height: 36px; padding: 0;
+      border-radius: 50%; border: 1.5px solid #ffcdd2; color: #e57373;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card__btn--delete:hover { background: #ffebee; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .demo-panel { flex-direction: column; }
+      .demo-panel__image { width: 100%; height: 180px; }
+      .search-form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__container">
+      <div class="header__logo">🏖️ PlayaActividades</div>
+      <nav class="header__nav">
+        <a href="#" class="header__navlink">Inicio</a>
+        <a href="#" class="header__navlink">Populares</a>
+        <a href="#" class="header__navlink">Próximamente</a>
+        <a href="#" class="header__navlink">Eventos</a>
+        <button class="btn btn--rounded">+</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero__background"></div>
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <h1 class="hero__title">Descubre las Mejores Actividades de Playa</h1>
+      <p class="hero__subtitle">Planifica tu día perfecto en la playa con eventos y actividades</p>
+      <button id="btnCambiarTitulo" class="btn btn--primary btn--primary--large">Explorar Actividades</button>
+    </div>
+  </section>
+
+  <section class="search-section">
+    <div class="search-section__container">
+      <form id="formAdd" class="search-form" autocomplete="off">
+        <input id="inpTitulo" type="text" placeholder="Nombre de la actividad" class="search-form__input" required />
+        <select id="inpTag" class="search-form__select" required>
+          <option value="">Tipo de Actividad</option>
+          <option value="IMPORTANTE">🌊 Acuática</option>
+          <option value="ANUNCIO">🏐 Deportes</option>
+          <option value="RECOMENDADO">🎉 Social</option>
+        </select>
+        <button type="submit" class="btn btn--primary">Agregar Actividad</button>
+      </form>
+      <div class="search-bar">
+        <input id="inpBuscar" type="text" placeholder="🔍 Buscar actividades..." class="search-bar__input" />
+        <span id="noticiasCount" class="count-badge">0</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section" style="max-width:1280px;margin:2.5rem auto 0;padding:0 2rem;">
+    <div class="demo-panel">
+      <div class="demo-panel__content">
+        <h2>¿Eres nuevo aquí?</h2>
+        <p>Explora cómo gestionar tus actividades de playa. Actualiza nombres, cambia imágenes y marca tus favoritos para no perderlos.</p>
+        <button id="btnToggleDestacado" class="btn btn--primary">⬇ Ver Control</button>
+      </div>
+      <img id="imgNota" alt="Imagen de actividad" class="demo-panel__image"
+        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop" />
+    </div>
+    <article id="nota" class="nota-demo" data-id="A-1001" style="display:none;">
+      <h3 class="nota-demo__title" id="titulo">Panel de Control</h3>
+      <p class="nota-demo__text">ID interno: <span id="idInterno"></span></p>
+      <div style="display:flex;gap:10px;margin-top:1rem;">
+        <button id="btnCambiarImagen" class="btn btn--outline">Cambiar imagen</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- ★ SECCIÓN DESTACADAS PREMIUM ★ -->
+  <section class="featured-section">
+    <div class="featured-deco"></div>
+    <div class="featured-section__inner">
+      <div class="featured-section__header">
+        <div>
+          <div class="featured-section__eyebrow">
+            <span class="featured-section__eyebrow-line"></span>
+            <span class="featured-section__eyebrow-text">Lo mejor de hoy</span>
+          </div>
+          <h2 class="featured-section__title">Actividades <em>Destacadas</em></h2>
+        </div>
+        <span class="featured-section__count">
+          <strong id="highlightedCount">0</strong> destacadas
+        </span>
+      </div>
+      <ul id="listaDestacadas" class="featured-grid">
+        <li class="featured-empty">
+          <span class="featured-empty__icon">⭐</span>
+          Marca actividades como favoritas para verlas aquí
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <main class="main-content">
+    <div class="main-content__header">
+      <h2>Actividades Disponibles</h2>
+      <span class="main-content__count">Mostrando <strong id="totalCount">0</strong> actividades</span>
+    </div>
+    <ul id="lista" class="noticias-grid"></ul>
+  </main>
+
+  <script>
+    // ── DATOS ──
+    const IMAGES = [
+      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=400&fit=crop',
+      'https://images.unsplash.com/photo-1530053969600-caed2596d242?w=600&h=400&fit=crop',
+      'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&h=400&fit=crop',
+      'https://images.unsplash.com/photo-1484821582734-6692f8700c7d?w=600&h=400&fit=crop',
+      'https://images.unsplash.com/photo-1506953823976-52e1fdc0149a?w=600&h=400&fit=crop',
+    ];
+
+    let actividades = [
+      { id: 1, titulo: 'Surf de Olas Grandes', tag: 'IMPORTANTE', img: IMAGES[0], destacada: false },
+      { id: 2, titulo: 'Torneo de Vóley Playa', tag: 'ANUNCIO', img: IMAGES[1], destacada: false },
+      { id: 3, titulo: 'Noche de Fogata Social', tag: 'RECOMENDADO', img: IMAGES[2], destacada: false },
+    ];
+    let nextId = 4;
+
+    const TAG_LABELS = { IMPORTANTE: '🌊 Acuática', ANUNCIO: '🏐 Deportes', RECOMENDADO: '🎉 Social' };
+
+    // ── RENDER ──
+    function render(lista = actividades) {
+      const dest = lista.filter(a => a.destacada);
+      renderDestacadas(dest);
+      renderNormales(lista);
+      document.getElementById('noticiasCount').textContent = lista.length;
+      document.getElementById('totalCount').textContent = lista.length;
+      document.getElementById('highlightedCount').textContent = dest.length;
+    }
+
+    function renderDestacadas(dest) {
+      const ul = document.getElementById('listaDestacadas');
+      if (!dest.length) {
+        ul.innerHTML = `<li class="featured-empty">
+          <span class="featured-empty__icon">⭐</span>
+          Marca actividades como favoritas para verlas aquí
+        </li>`;
+        return;
+      }
+      ul.innerHTML = dest.map(a => `
+        <li class="featured-card">
+          <div class="featured-card__star">⭐</div>
+          <div class="featured-card__img-wrap">
+            <img class="featured-card__img" src="${a.img}" alt="${a.titulo}" loading="lazy" />
+            <div class="featured-card__img-overlay"></div>
+            <span class="featured-card__badge featured-card__badge--${a.tag}">${TAG_LABELS[a.tag]}</span>
+          </div>
+          <div class="featured-card__body">
+            <h3 class="featured-card__title">${a.titulo}</h3>
+            <p class="featured-card__meta">
+              ID #${a.id}
+              <span class="featured-card__meta-dot"></span>
+              Destacada
+            </p>
+          </div>
+        </li>
+      `).join('');
+    }
+
+    function renderNormales(lista) {
+      const ul = document.getElementById('lista');
+      if (!lista.length) { ul.innerHTML = '<li style="color:#aaa;padding:1rem;">No hay actividades.</li>'; return; }
+      ul.innerHTML = lista.map(a => `
+        <li class="card">
+          <img class="card__img" src="${a.img}" alt="${a.titulo}" loading="lazy" />
+          <div class="card__body">
+            <span class="card__tag card__tag--${a.tag}">${TAG_LABELS[a.tag]}</span>
+            <h3 class="card__title">${a.titulo}</h3>
+            <div class="card__actions">
+              <button class="card__btn" onclick="editarTitulo(${a.id})">✏️ Editar</button>
+              <button class="card__btn card__btn--star ${a.destacada ? 'active' : ''}" onclick="toggleDestacada(${a.id})" title="Destacar">⭐</button>
+              <button class="card__btn card__btn--delete" onclick="eliminar(${a.id})" title="Eliminar">🗑️</button>
+            </div>
+          </div>
+        </li>
+      `).join('');
+    }
+
+    // ── ACCIONES ──
+    function toggleDestacada(id) {
+      const a = actividades.find(x => x.id === id);
+      if (a) { a.destacada = !a.destacada; render(); }
+    }
+
+    function editarTitulo(id) {
+      const a = actividades.find(x => x.id === id);
+      if (!a) return;
+      const nuevo = prompt('Nuevo nombre:', a.titulo);
+      if (nuevo && nuevo.trim()) { a.titulo = nuevo.trim(); render(); }
+    }
+
+    function eliminar(id) {
+      actividades = actividades.filter(x => x.id !== id);
+      render();
+    }
+
+    // ── FORMULARIO ──
+    document.getElementById('formAdd').addEventListener('submit', e => {
+      e.preventDefault();
+      const titulo = document.getElementById('inpTitulo').value.trim();
+      const tag = document.getElementById('inpTag').value;
+      if (!titulo || !tag) return;
+      actividades.push({ id: nextId++, titulo, tag, img: IMAGES[Math.floor(Math.random() * IMAGES.length)], destacada: false });
+      e.target.reset();
+      render();
+    });
+
+    // ── BÚSQUEDA ──
+    document.getElementById('inpBuscar').addEventListener('input', e => {
+      const q = e.target.value.toLowerCase();
+      render(actividades.filter(a => a.titulo.toLowerCase().includes(q)));
+    });
+
+    // ── PANEL DEMO ──
+    document.getElementById('btnToggleDestacado').addEventListener('click', () => {
+      const nota = document.getElementById('nota');
+      nota.style.display = nota.style.display === 'none' ? 'block' : 'none';
+    });
+    document.getElementById('btnCambiarImagen').addEventListener('click', () => {
+      const img = document.getElementById('imgNota');
+      img.src = IMAGES[Math.floor(Math.random() * IMAGES.length)];
+    });
+
+    // ── INIT ──
+    render();
+  </script>
+</body>
+</html>
